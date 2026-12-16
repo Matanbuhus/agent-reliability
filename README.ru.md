@@ -36,11 +36,16 @@ python examples/demo.py
 ## Установка
 
 ```bash
+pip install agent-reliability-core        # с PyPI
+# или из репозитория:
 pip install -e .
 # или без установки:
 set PYTHONPATH=src        # PowerShell: $env:PYTHONPATH="src"
 python -m agent_reliability --help
 ```
+
+Имя импорта осталось `agent_reliability`; имя дистрибутива на PyPI —
+`agent-reliability-core` (имя `agent-reliability` уже занято на PyPI).
 
 ## Быстрый старт (CLI)
 

@@ -37,11 +37,16 @@ memory and restores it from hash-chained history.
 ## Install
 
 ```bash
+pip install agent-reliability-core        # from PyPI
+# or from the repository:
 pip install -e .
 # or without installing:
 set PYTHONPATH=src        # PowerShell: $env:PYTHONPATH="src"
 python -m agent_reliability --help
 ```
+
+The import package is still `agent_reliability`; the PyPI distribution name is
+`agent-reliability-core` (the name `agent-reliability` was already taken on PyPI).
 
 ## Quickstart (CLI)
 

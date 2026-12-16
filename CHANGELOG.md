@@ -1,7 +1,12 @@
 # Changelog
 
+## 0.2.2 — 2026-12-16
+
+- Fix `agent_reliability.__version__` to match package metadata (was 0.1.0).
+
 ## 0.2.1 — 2026-12-16
 
+- PyPI distribution name: `agent-reliability-core` (import package stays `agent_reliability`).
 - Fix Windows console encoding in CLI: UTF-8 stdout/stderr reconfigure (prevents
   `UnicodeEncodeError` on Russian text / symbols such as ≈ or → in `journal load`).
 
