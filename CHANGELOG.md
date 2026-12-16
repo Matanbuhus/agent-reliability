@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-17
+
+- `ErrorJournal.add_many()` bulk import: one index write and one FTS reindex instead of
+  O(n²) per-record rewrites.
+- Atomic journal index writes (`temp + fsync + os.replace`) for `index.json`,
+  `INDEX.md`, `ARCHIVE.md`; fixes torn index on interrupted import.
+- 32 tests (bulk import + redaction + atomic temp cleanup).
+
 ## 0.6.0 — 2026-12-17
 
 - Signed commits/tags enforced; CI verifies SSH signatures; branch protection
