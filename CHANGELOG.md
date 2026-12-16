@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-16
+
+- Fix Windows console encoding in CLI: UTF-8 stdout/stderr reconfigure (prevents
+  `UnicodeEncodeError` on Russian text / symbols such as ≈ or → in `journal load`).
+
 ## 0.2.0 — 2026-12-16
 
 - **Knowledge Vault v0.2** in `ErrorJournal`:
