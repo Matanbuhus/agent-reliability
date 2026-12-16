@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 — 2026-12-17
+
+- Signed commits/tags enforced; CI verifies SSH signatures; branch protection
+  requires signed commits and linear history.
+- CodeQL + Dependabot workflows; expanded fuzz tests (31 core + 7 pipeline).
+- SBOM uploaded as release asset alongside provenance attestations.
+- Audit signing config via `security.json`; legacy unsigned audit prefix accepted.
+- GitHub private vulnerability reporting enabled; security drill script/report.
+- Legal/compliance templates prepared on disk (`D:\agent-reliability-stage-c\legal`).
+
 ## 0.5.0 — 2026-12-17
 
 Stage A/B security hardening:
