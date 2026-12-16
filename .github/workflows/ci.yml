@@ -23,7 +23,7 @@ jobs:
         run: |
           git config --global gpg.ssh.allowedSignersFile "$PWD/.github/trusted-signers"
           git verify-commit HEAD --raw
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Optional cryptography extra for signing/sealing tests
