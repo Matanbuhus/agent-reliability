@@ -2,9 +2,11 @@
 
 ## Reporting
 
-Report vulnerabilities privately through GitHub Security Advisories for
-`Matanbuhus/agent-reliability` (or `agent-reliability-dsh`). Do not open a public
-issue for an exploitable problem.
+Report vulnerabilities privately through GitHub Security Advisories
+(**Security → Report a vulnerability** on the repository page) for
+`Matanbuhus/agent-reliability` or `Matanbuhus/agent-reliability-dsh`. Do not open
+a public issue for an exploitable problem. Please include affected version,
+reproduction steps and impact; do not include real secrets in reports.
 
 ## Security model (short)
 

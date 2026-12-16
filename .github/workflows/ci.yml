@@ -18,6 +18,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Verify commit signature
+        if: github.event_name == 'push'
+        run: |
+          git config --global gpg.ssh.allowedSignersFile "$PWD/.github/trusted-signers"
+          git verify-commit HEAD --raw
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}

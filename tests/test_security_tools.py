@@ -49,6 +49,17 @@ class SecurityToolsTests(unittest.TestCase):
         self.assertFalse(ok2)
         self.assertTrue(any("signature mismatch" in e for e in errs2))
 
+    @unittest.skipUnless(signing.AVAILABLE, "cryptography not installed")
+    def test_legacy_unsigned_prefix_then_signed(self):
+        root = self.root / "mixed"
+        AuditLog(root).log("legacy", "t")
+        priv, _ = signing.generate_keypair(root / "keys" / "a.pem")
+        al = AuditLog(root, private_key_path=priv)
+        al.log("signed", "t")
+        ok, errs, n = al.verify()
+        self.assertTrue(ok, errs)
+        self.assertEqual(n, 2)
+
     @unittest.skipUnless(sealing.AVAILABLE, "cryptography not installed")
     def test_seal_unseal(self):
         src = self.root / "vault"

@@ -5,7 +5,7 @@ on:
     types: [published]
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
   attestations: write
 
@@ -15,6 +15,11 @@ jobs:
     environment: pypi
     steps:
       - uses: actions/checkout@v4
+      - name: Verify commit and tag signature
+        run: |
+          git config --global gpg.ssh.allowedSignersFile "$PWD/.github/trusted-signers"
+          git verify-commit HEAD --raw
+          git verify-tag "${GITHUB_REF_NAME}" --raw
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -40,6 +45,10 @@ jobs:
             dist/*.whl
             dist/*.tar.gz
           sbom-path: sbom.cyclonedx.json
+      - name: Upload SBOM to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.ref_name }}" sbom.cyclonedx.json --clobber
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           username: __token__
