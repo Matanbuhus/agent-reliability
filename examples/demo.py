@@ -72,7 +72,7 @@ def main() -> int:
         for c in bad["checks"]:
             print("  ", c["name"], "rc=", c["rc"], (c["out"] or "").strip()[:120])
         print("audit while gate open:", gate.audit())
-        gate.rollback("app.py")
+        gate.rollback("app.py", confirm=True)
         print("rolled back to original:", (root / "app.py").read_text(encoding="utf-8").splitlines()[1])
 
         gate.begin("app.py")
@@ -100,7 +100,7 @@ def main() -> int:
         ok, errs, n = guard.history_verify()
         print(f"history verify: ok={ok}, records={n}, errors={errs}")
         out = root / "restored"
-        guard.history_restore(0, out)
+        guard.history_restore(0, out, confirm=True)
         print("restored notes.md:", (out / "memory" / "notes.md").read_text(encoding="utf-8").strip())
 
     print("\nDEMO OK")
