@@ -111,14 +111,23 @@ python -m agent_reliability journal export --root . --output vault.md
 
 # Template trainer from active rules (no LLM required)
 python -m agent_reliability journal trainer --root . --limit 10 --output trainer.md
+# LLM-generated exercises (any command reading prompt from stdin, printing answer)
+python -m agent_reliability journal trainer --root . --llm-cmd "your-llm-cli" --output trainer.md
 
 # Import fix-like commit messages as archived candidates (idempotent by sha)
 python -m agent_reliability journal from-git --root . --repo . --limit 50
+
+# Import error/fix candidates from DeepSeek chat JSON export (heuristic, archived)
+python -m agent_reliability journal from-chat --root . --path D:\chats --limit 20
+
+# Read-only web view (home, archive, search, entry, /export)
+python -m agent_reliability web --root . --host 127.0.0.1 --port 8765
 ```
 
 Python API: `journal.search("AttributeError")`, `journal.rules()`,
 `journal.rules_markdown()`, `journal.export_markdown()`,
-`journal.trainer_markdown()`, `journal.from_git(".", limit=50)`.
+`journal.trainer_markdown()`, `journal.trainer_markdown(llm_cmd="...")`,
+`journal.from_git(".", limit=50)`, `journal.from_chat(path, limit=20)`.
 
 ## Agent wiring
 

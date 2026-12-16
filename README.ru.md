@@ -110,14 +110,23 @@ python -m agent_reliability journal export --root . --output vault.md
 
 # Тренажёр из активных правил по шаблону (LLM не обязателен)
 python -m agent_reliability journal trainer --root . --limit 10 --output trainer.md
+# Упражнения через LLM (любая команда: промт в stdin, ответ в stdout)
+python -m agent_reliability journal trainer --root . --llm-cmd "your-llm-cli" --output trainer.md
 
 # Импорт похожих на исправления коммитов как архивных кандидатов (идемпотентно по sha)
 python -m agent_reliability journal from-git --root . --repo . --limit 50
+
+# Импорт кандидатов ошибок/исправлений из JSON-экспорта чатов DeepSeek (эвристика, в архив)
+python -m agent_reliability journal from-chat --root . --path D:\chats --limit 20
+
+# Веб-просмотр только для чтения (главная, архив, поиск, запись, /export)
+python -m agent_reliability web --root . --host 127.0.0.1 --port 8765
 ```
 
 Python API: `journal.search("AttributeError")`, `journal.rules()`,
 `journal.rules_markdown()`, `journal.export_markdown()`,
-`journal.trainer_markdown()`, `journal.from_git(".", limit=50)`.
+`journal.trainer_markdown()`, `journal.trainer_markdown(llm_cmd="...")`,
+`journal.from_git(".", limit=50)`, `journal.from_chat(path, limit=20)`.
 
 ## Как подключить к агенту
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-16
+
+- `ErrorJournal.from_chat()` + CLI `journal from-chat`: import error/fix candidates from DeepSeek chat JSON exports as archived candidates (heuristic, idempotent by `where`).
+- `trainer_markdown(llm_cmd=...)` + CLI `journal trainer --llm-cmd "..."`: LLM-generated exercises per active rule with template fallback.
+- Read-only web view: `python -m agent_reliability web --root . --host 127.0.0.1 --port 8765` (home, archive, search, entry, /export).
+- DSH plugin actions: `journal_from_chat`, `llm_cmd` parameter for `journal_trainer`.
+- 3 new tests (15 total).
+
 ## 0.2.2 — 2026-12-16
 
 - Fix `agent_reliability.__version__` to match package metadata (was 0.1.0).
