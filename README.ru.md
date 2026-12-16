@@ -128,6 +128,32 @@ Python API: `journal.search("AttributeError")`, `journal.rules()`,
 `journal.trainer_markdown()`, `journal.trainer_markdown(llm_cmd="...")`,
 `journal.from_git(".", limit=50)`, `journal.from_chat(path, limit=20)`.
 
+## Проверяемость, redaction, аудит и политика (0.4.0)
+
+```bash
+# Запись с проверяемым источником (quote + source); proposed остаётся в архиве
+python -m agent_reliability journal add --root . --cat code --symptom "..." --cause "..." \
+  --rule "..." --quote "точная цитата из источника" --source "src.md"
+
+# Подтверждение после ревью (активация требует --confirm)
+python -m agent_reliability journal confirm --root . --ids E-001 --confirm
+python -m agent_reliability journal use --root . --ids E-001 --count 1
+python -m agent_reliability journal reject --root . --ids E-002
+
+# Append-only audit-журнал действий с хэш-цепочкой
+python -m agent_reliability audit verify --root .
+python -m agent_reliability audit tail --root . --n 20
+
+# Опасные действия требуют явного подтверждения
+python -m agent_reliability gate rollback --root . --file mod.py --confirm
+python -m agent_reliability guard history-restore --root . --index 0 --to out --confirm
+```
+
+В `.agent_reliability/gate_policy.json` можно задать
+`{"allowed_verify_commands": ["^python -m unittest"]}` — тогда `gate_verify`
+отклонит любую другую команду `run`. Поля журнала, экспорт, тренажёр и детали
+аудита проходят через `redact_secrets` (API-ключи/токены/пароли маскируются).
+
 ## Как подключить к агенту
 
 Дайте агенту эти правила (DSH-плагин делает это автоматически):

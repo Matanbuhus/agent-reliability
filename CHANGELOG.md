@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.0 — 2026-12-16
+
+Security hardening follow-up to research of OWASP LLM Top 10 / NIST / SLSA:
+
+- Verification: journal entries store `quote`, `source`, `status` (`proposed|confirmed|rejected`)
+  and `uses`; `confirm(ids, confirm=True)`, `use(ids, count)`, `reject(ids)`;
+  prompt-pipeline requires verbatim `quote` and validates it against the source text
+  before writing `records.json`; imports stay `proposed` until confirmed.
+- Secret redaction (`redact_secrets`) for journal fields, exports, trainer and audit details.
+- Append-only hash-chained audit log (`audit verify`, `audit tail`) for journal/gate/guard actions.
+- Dangerous-action policy: `gate_policy.json` allowlist for `verify` commands;
+  explicit confirmation for rollback, history restore and journal confirmation.
+- Supply chain: SLSA build provenance + CycloneDX SBOM attestations in PyPI/npm
+  workflows; new `docs/SUPPLY_CHAIN.md`.
+- 25 tests.
+
 ## 0.3.0 — 2026-12-16
 
 - `ErrorJournal.from_chat()` + CLI `journal from-chat`: import error/fix candidates from DeepSeek chat JSON exports as archived candidates (heuristic, idempotent by `where`).

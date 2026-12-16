@@ -77,7 +77,7 @@ class GateTests(unittest.TestCase):
         res = self.g.verify("mod.py")
         self.assertFalse(res["ok"])
         self.assertTrue(self.g.audit())
-        self.g.rollback("mod.py")
+        self.g.rollback("mod.py", confirm=True)
         self.assertEqual(self.target.read_text(encoding="utf-8"), "x = 1\n")
         self.assertEqual(self.g.status(), {})
 
@@ -112,7 +112,7 @@ class IntegrityTests(unittest.TestCase):
         self.assertTrue(ok, errs)
         self.assertEqual(n, 2)
         out = self.root / "restored"
-        cnt = self.g.history_restore(0, out)
+        cnt = self.g.history_restore(0, out, confirm=True)
         self.assertGreaterEqual(cnt, 2)
         self.assertEqual((out / "mem" / "notes.md").read_text(encoding="utf-8"), "note v1\n")
         # tamper detection

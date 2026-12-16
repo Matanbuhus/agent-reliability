@@ -129,6 +129,32 @@ Python API: `journal.search("AttributeError")`, `journal.rules()`,
 `journal.trainer_markdown()`, `journal.trainer_markdown(llm_cmd="...")`,
 `journal.from_git(".", limit=50)`, `journal.from_chat(path, limit=20)`.
 
+## Verification, redaction, audit and policy (0.4.0)
+
+```bash
+# Record with source grounding (quote + source); proposed candidates stay archived
+python -m agent_reliability journal add --root . --cat code --symptom "..." --cause "..." \
+  --rule "..." --quote "exact quote from source" --source "src.md"
+
+# Confirm after human review (activation requires --confirm)
+python -m agent_reliability journal confirm --root . --ids E-001 --confirm
+python -m agent_reliability journal use --root . --ids E-001 --count 1
+python -m agent_reliability journal reject --root . --ids E-002
+
+# Append-only hash-chained audit log of journal/gate/guard actions
+python -m agent_reliability audit verify --root .
+python -m agent_reliability audit tail --root . --n 20
+
+# Destructive actions require explicit confirmation
+python -m agent_reliability gate rollback --root . --file mod.py --confirm
+python -m agent_reliability guard history-restore --root . --index 0 --to out --confirm
+```
+
+`gate_policy.json` in `.agent_reliability/` may contain
+`{"allowed_verify_commands": ["^python -m unittest"]}`; when set, `gate_verify`
+rejects any other `run` command. Journal fields, exports, trainer input and audit
+details pass through `redact_secrets` (API keys/tokens/passwords are masked).
+
 ## Agent wiring
 
 Give the agent these rules (the DSH plugin does it automatically):
