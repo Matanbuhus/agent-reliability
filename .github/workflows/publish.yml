@@ -41,3 +41,6 @@ jobs:
             dist/*.tar.gz
           sbom-path: dist/sbom.cyclonedx.json
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          username: __token__
+          password: ${{ secrets.PYPI_API_TOKEN }}
