@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0 — 2026-12-17
+
+Stage A/B security hardening:
+
+- DSH plugin requests **real human approval** via `tools/pre-execute` (`ask`) for
+  destructive actions and protected paths; MCP allowlist enforced; prompt injection
+  guidance added; `journal_add` defaults to proposed.
+- Ed25519 signing for audit log (`keys generate`, `AGENT_RELIABILITY_SIGNING_KEY`).
+- AES-256-GCM + PBKDF2 sealing (`seal` / `unseal`) with optional `cryptography` extra.
+- Security profiles (`security.json`: explore/standard/strict), `security show/init`.
+- Prompt-pipeline wraps untrusted input and caps record field lengths.
+- Threat model, risk register, incident response playbook, SECURITY.md.
+- 28 tests.
+
 ## 0.4.0 — 2026-12-16
 
 Security hardening follow-up to research of OWASP LLM Top 10 / NIST / SLSA:
