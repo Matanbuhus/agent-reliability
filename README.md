@@ -93,6 +93,28 @@ guard.history_save("baseline")
 ok, errors, count = guard.history_verify()
 ```
 
+## Knowledge Vault v0.2 — search, rules, export, trainer
+
+```bash
+# Full-text search via SQLite FTS5 (symptom, cause, rule, where, category)
+python -m agent_reliability journal search --root . --query "AttributeError"
+python -m agent_reliability journal search --root . --query "grep" --active-only
+
+# Golden rules (active by default; --all includes archive) and full export
+python -m agent_reliability journal rules --root . --output rules.md
+python -m agent_reliability journal export --root . --output vault.md
+
+# Template trainer from active rules (no LLM required)
+python -m agent_reliability journal trainer --root . --limit 10 --output trainer.md
+
+# Import fix-like commit messages as archived candidates (idempotent by sha)
+python -m agent_reliability journal from-git --root . --repo . --limit 50
+```
+
+Python API: `journal.search("AttributeError")`, `journal.rules()`,
+`journal.rules_markdown()`, `journal.export_markdown()`,
+`journal.trainer_markdown()`, `journal.from_git(".", limit=50)`.
+
 ## Agent wiring
 
 Give the agent these rules (the DSH plugin does it automatically):

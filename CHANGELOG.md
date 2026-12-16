@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 — 2026-12-16
+
+- **Knowledge Vault v0.2** in `ErrorJournal`:
+  - SQLite FTS5 full-text `search()` over symptom/cause/rule/where/category (with fallback scan);
+  - `rules()` / `rules_markdown()` golden-rules view;
+  - `export_markdown()` full journal export;
+  - `trainer_markdown()` exercise generator;
+  - `from_git()` importer for fix-like commit messages (archived candidates, idempotent by sha);
+  - `cause` is now stored in the journal index.
+- CLI: `journal search|rules|export|trainer|from-git`.
+- DSH plugin: new tool actions `journal_search|journal_rules|journal_export|journal_trainer|journal_from_git`.
+- 4 new tests (12 total).
+
 ## 0.1.0 — 2026-12-16
 
 - Initial public release.

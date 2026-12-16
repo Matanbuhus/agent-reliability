@@ -92,6 +92,28 @@ guard.history_save("baseline")
 ok, errors, count = guard.history_verify()
 ```
 
+## Knowledge Vault v0.2 — поиск, правила, экспорт, тренажёр
+
+```bash
+# Полнотекстовый поиск через SQLite FTS5 (симптом, причина, правило, где, тип)
+python -m agent_reliability journal search --root . --query "AttributeError"
+python -m agent_reliability journal search --root . --query "grep" --active-only
+
+# Золотые правила (по умолчанию активные; --all — с архивом) и полный экспорт
+python -m agent_reliability journal rules --root . --output rules.md
+python -m agent_reliability journal export --root . --output vault.md
+
+# Тренажёр из активных правил по шаблону (LLM не обязателен)
+python -m agent_reliability journal trainer --root . --limit 10 --output trainer.md
+
+# Импорт похожих на исправления коммитов как архивных кандидатов (идемпотентно по sha)
+python -m agent_reliability journal from-git --root . --repo . --limit 50
+```
+
+Python API: `journal.search("AttributeError")`, `journal.rules()`,
+`journal.rules_markdown()`, `journal.export_markdown()`,
+`journal.trainer_markdown()`, `journal.from_git(".", limit=50)`.
+
 ## Как подключить к агенту
 
 Дайте агенту эти правила (DSH-плагин делает это автоматически):
