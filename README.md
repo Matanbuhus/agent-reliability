@@ -1,0 +1,163 @@
+# Agent Reliability
+
+**Verification and memory layer for AI coding agents.**
+Stop agents from claiming "done" without checking, repeating fixed mistakes, or silently
+changing their own rules.
+
+Python 3.9+ · stdlib only · zero dependencies · local files · no LLM calls.
+
+> Русская версия: [README.ru.md](README.ru.md)
+
+## Why
+
+Coding agents are optimistic: they report success without running code, forget yesterday's
+mistakes because each session starts from zero, and memory files can be changed or corrupted
+without anyone noticing. Prompt rules help, but a rule that cannot be checked by a command is
+just a wish.
+
+This package is the enforcement layer around an agent — small, deterministic, inspectable:
+
+| Problem | Module | What it enforces |
+|---|---|---|
+| Same mistake repeated / lessons never stored | `ErrorJournal` | Active rules 10–20, archive, collapse similar rules |
+| "Done" without evidence; no backup | `EditGate` | backup → edit → compile/run check → audit → rollback |
+| Rules/memory silently edited or lost | `IntegrityGuard` | manifest snapshot, tamper detection, hash-chained history, restore |
+
+## 60-second demo
+
+```bash
+cd agent-reliability
+python examples/demo.py
+```
+
+The demo simulates an agent editing a buggy function: records the mistake as a rule, edits
+through a gate (buggy edit fails the check → rollback → fixed edit passes), then tampers with
+memory and restores it from hash-chained history.
+
+## Install
+
+```bash
+pip install -e .
+# or without installing:
+set PYTHONPATH=src        # PowerShell: $env:PYTHONPATH="src"
+python -m agent_reliability --help
+```
+
+## Quickstart (CLI)
+
+```bash
+# 1. Error journal — write a fixed mistake as a rule
+python -m agent_reliability journal add --root . --cat code \
+  --symptom "AttributeError after refactor" \
+  --cause "renamed field, stale reference" \
+  --rule "after renaming a field, grep all references and run tests"
+
+python -m agent_reliability journal load --root .      # active rules
+python -m agent_reliability journal compact --root .   # collapse similar, keep window 10-20
+
+# 2. Edit gate — backup, edit, verify, audit
+python -m agent_reliability gate begin  --root . --file app.py
+# ... edit app.py ...
+python -m agent_reliability gate verify --root . --file app.py --run "python check.py"
+python -m agent_reliability gate audit  --root .        # rc=0 => clean
+python -m agent_reliability gate rollback --root . --file app.py   # if it failed
+
+# 3. Integrity + history of protected files
+python -m agent_reliability guard snapshot --root . --watch AGENTS.md --watch memory
+python -m agent_reliability guard verify --root .
+python -m agent_reliability guard history-save --root . --watch AGENTS.md --watch memory --note "after edit"
+python -m agent_reliability guard history-verify --root .
+python -m agent_reliability guard history-restore --root . --index 0 --to restored/
+```
+
+## Quickstart (Python API)
+
+```python
+from agent_reliability import ErrorJournal, EditGate, IntegrityGuard
+
+journal = ErrorJournal(".")
+journal.add("code", symptom="...", cause="...", rule="...")
+rules = journal.load()          # active 10–20 rules
+journal.compact()               # collapse similar + archive overflow
+
+gate = EditGate(".")
+gate.begin("app.py")
+# ... edit app.py ...
+result = gate.verify("app.py", run="python check.py")
+assert result["ok"], result
+assert gate.audit() == []
+
+guard = IntegrityGuard(".", watch=["AGENTS.md", "memory"])
+guard.snapshot()
+guard.history_save("baseline")
+ok, errors, count = guard.history_verify()
+```
+
+## Agent wiring
+
+Give the agent these rules (the DSH plugin does it automatically):
+
+1. **Before a task** — load active rules (`journal load`) and apply them.
+2. **When a mistake is fixed** — record symptom/cause/rule (`journal add`). Rules, not stories.
+3. **Before editing code** — `gate begin`; after editing — `gate verify` with a real command;
+   before reporting done — `gate audit` must be clean.
+4. **Before/after touching memory or instruction files** — `guard snapshot` / `guard history_save`;
+   verify integrity and history.
+5. **No silent success** — a failed gate stays open until fixed or rolled back.
+
+### DeepSeek Harness plugin
+
+A Host-only DSH bundle lives at [../agent-reliability-dsh](../agent-reliability-dsh): one tool
+`agent_reliability`, prompt section + active rules context, and a `tools/pre-execute` hook that
+auto-backs-up existing `.py` files before `edit`/`write` and opens a gate.
+
+```bash
+# In DSH Web: Plugins → Add plugin → choose the agent-reliability-dsh directory
+```
+
+## CLI reference
+
+| Command | Description |
+|---|---|
+| `journal add --cat --symptom --cause --rule [--where]` | Add an error rule (auto-archives oldest above 20) |
+| `journal load [--cat X] [--all]` | Active rules, or all incl. archive |
+| `journal compact [--max-active 10..20] [--threshold 0.5]` | Collapse similar rules, enforce window |
+| `gate begin --file F` | Backup + open gate |
+| `gate verify --file F [--run "cmd"] [--cwd D] [--timeout S]` | `py_compile` + optional real run |
+| `gate audit` | List open gates / files changed after successful verify |
+| `gate rollback --file F` | Restore backup and remove gate |
+| `guard snapshot --watch P ...` | Manifest of protected paths |
+| `guard verify` | Compare against manifest |
+| `guard history-save [--watch P ...] [--note S]` | Hash-chained snapshot + blobs |
+| `guard history-verify` | Check chain and blob hashes |
+| `guard history-list` / `guard history-restore --index N --to DIR` | Inspect / restore a version |
+
+All state is plain files in `<root>/.agent_reliability/` (journal, gate, integrity).
+
+## Limits
+
+- `EditGate` compiles Python only; for other file types pass a real `--run` checker.
+- `EditGate.audit()` checks files registered in the gate state; it does not watch the whole repo.
+- History is local hash-chained files, not a git replacement; blobs are not compressed.
+- No encryption/sealing yet.
+- It does not call an LLM: it is the enforcement layer an agent must be wired to.
+- `verify` trusts the command you give it — make the check meaningful.
+
+## Roadmap
+
+- encrypted history export
+- configuration for per-file hooks (beyond .py)
+- prebuilt adapters for common agent runtimes
+- audit report (HTML/JSON)
+
+## Tests
+
+```bash
+set PYTHONPATH=src
+python -m unittest discover -s tests -v
+python examples/demo.py
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
