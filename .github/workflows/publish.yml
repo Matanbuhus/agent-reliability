@@ -25,7 +25,7 @@ jobs:
         with:
           path: .
           format: cyclonedx-json
-          output-file: dist/sbom.cyclonedx.json
+          output-file: sbom.cyclonedx.json
           upload-release-assets: false
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v2
@@ -39,7 +39,7 @@ jobs:
           subject-path: |
             dist/*.whl
             dist/*.tar.gz
-          sbom-path: dist/sbom.cyclonedx.json
+          sbom-path: sbom.cyclonedx.json
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           username: __token__
