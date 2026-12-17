@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 — 2026-12-17
+
+- Portable **Agent Skill** (`skills/agent-reliability/SKILL.md` + commands/finance
+  references) usable outside DSH (Claude Code and compatible agents).
+- Finance-content checklist and disclaimer in the skill references.
+- Core tooling unchanged; 32 tests.
+
 ## 0.7.0 — 2026-12-17
 
 - `ErrorJournal.add_many()` bulk import: one index write and one FTS reindex instead of
