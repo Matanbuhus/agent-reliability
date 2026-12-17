@@ -37,6 +37,22 @@ class BulkImportTests(unittest.TestCase):
             # no temp files left behind
             self.assertEqual(list(j.dir.glob("*.tmp")), [])
 
+    def test_active_window_prefers_used_rules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            j = ErrorJournal(Path(tmp))
+            recs = [
+                {"category": "code", "symptom": f"s{i}", "cause": "c", "rule": f"r{i}", "quote": "q"}
+                for i in range(1, 21)
+            ]
+            j.add_many(recs, active=True, status="confirmed")
+            j.use(["E-001"], count=5)
+            # 21st active rule triggers overflow; E-001 has uses=5 and must survive
+            j.add("code", "s21", "c", "r21", active=True, quote="q", status="confirmed")
+            active_ids = {e["id"] for e in j.load()}
+            self.assertIn("E-001", active_ids)
+            self.assertEqual(len(active_ids), 20)
+            self.assertNotIn("E-002", active_ids)
+
 
 if __name__ == "__main__":
     unittest.main()

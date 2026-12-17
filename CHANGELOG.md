@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.2 — 2026-12-17
+
+- Active-window overflow now keeps rules with higher `uses` / more recent `last_used`
+  (archives least-used/oldest first) — suggested by PIXART Studio in comments.
+- Collapsing similar rules sums `uses` and carries the latest `last_used`.
+- 33 tests (active-window usage preference).
+
 ## 0.8.1 — 2026-12-17
 
 - Finance policy reference: **all** finance/trading/economy articles must carry a
