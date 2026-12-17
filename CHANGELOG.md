@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1 — 2026-12-17
+
+- Finance policy reference: **all** finance/trading/economy articles must carry a
+  disclaimer and conflict-of-interest disclosure; `claims-check --strict` is the gate.
+
 ## 0.8.0 — 2026-12-17
 
 - Portable **Agent Skill** (`skills/agent-reliability/SKILL.md` + commands/finance

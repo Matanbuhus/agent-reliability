@@ -4,6 +4,10 @@ Not legal advice. Based on the planned Russian register of financial bloggers an
 ethics code (Bank of Russia / Izvestia, December 2026; target Q1 2027) as reported by
 Incrussia. Rules may change; verify with counsel/regulator before publishing.
 
+**Mandatory rule:** all articles related to finance, trading or the economy (CGT, markets,
+macro, crypto, oil/gold, rates, inflation) must carry a short disclaimer + conflict-of-interest
+disclosure, even if they are primarily technical. `claims-check --strict` is the pre-publication gate.
+
 ## Before publishing content that mentions investing/trading/returns
 
 - Run `python -m prompt_pipeline claims-check --input <file.md> --strict` if `prompt-pipeline` is installed.
