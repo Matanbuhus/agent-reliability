@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.7 — 2026-12-18
+
+- New `finance-ledger dry-run|summary`: JSON/JSONL events (`deposit`, `trade`
+  with pnl/fee, `expense` with category), policy-validated waterfall:
+  principal, trading net, expenses paid/payable, net profit/loss carryforward,
+  reserve, 50/50 split and agent fund. No wallet integration.
+- Example ledger and docs (`docs/FINANCIAL_LEDGER.md`).
+- Tests: 52 total.
+
 ## 0.8.6 — 2026-12-18
 
 - New `project init --out DIR [--force]`: copies `PROJECT_BRIEF.md`,

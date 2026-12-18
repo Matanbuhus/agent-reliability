@@ -37,6 +37,14 @@ All commands accept `--root <dir>` where shown; state lives in `<root>/.agent_re
   `uses >= min_uses` (or `verified_on_new_task`); read-only, never auto-confirms
   or activates. Human confirmation still uses `journal confirm --confirm`.
 
+## Financial ledger (dry-run)
+
+- `finance-ledger dry-run --policy policy.json --events events.jsonl [--out summary.json]`
+- `finance-ledger summary --policy policy.json --ledger ledger.jsonl`
+- Events: `deposit`, `trade` (`pnl`, `fee`), `expense` (`amount`, `category`).
+- Computes principal, trading net, agent expense payable, net profit, reserve,
+  50/50 split; no wallet integration. See `docs/FINANCIAL_LEDGER.md`.
+
 ## Project start
 
 - `project init --out . [--force]` — create `PROJECT_BRIEF.md`,
