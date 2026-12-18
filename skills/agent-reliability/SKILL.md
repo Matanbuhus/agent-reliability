@@ -17,6 +17,11 @@ A portable agent skill for working with **evidence, gates and a small active rul
 
 ## Core workflow
 
+0. **Start of a project**: create the brief/rules/acceptance set and get the plan confirmed before coding:
+   ```bash
+   python -m agent_reliability project init --out .
+   ```
+   Fill `PROJECT_BRIEF.md`, `AGENT_RULES.md`, `ACCEPTANCE_CHECKLIST.md`; separate hypotheses from facts. `project init` will not overwrite existing files without `--force`.
 1. **Load the active rules first**:
    ```bash
    python -m agent_reliability journal rules --root .

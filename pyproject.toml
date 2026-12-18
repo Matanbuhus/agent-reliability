@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-reliability-core"
-version = "0.8.5"
+version = "0.8.6"
 description = "External memory, verification gates and tamper-evident history for AI coding agents"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -17,6 +17,9 @@ signing = ["cryptography>=42"]
 
 [project.scripts]
 agent-reliability = "agent_reliability.cli:main"
+
+[tool.setuptools.package-data]
+agent_reliability = ["templates/*.md"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

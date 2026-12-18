@@ -37,6 +37,12 @@ All commands accept `--root <dir>` where shown; state lives in `<root>/.agent_re
   `uses >= min_uses` (or `verified_on_new_task`); read-only, never auto-confirms
   or activates. Human confirmation still uses `journal confirm --confirm`.
 
+## Project start
+
+- `project init --out . [--force]` — create `PROJECT_BRIEF.md`,
+  `AGENT_RULES.md`, `ACCEPTANCE_CHECKLIST.md`; refuses to overwrite without
+  `--force`. Fill the brief and get the plan approved before coding.
+
 ## Financial action policy
 
 - `finance-policy check --file policy.json [--strict]` — validate an agent

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.6 — 2026-12-18
+
+- New `project init --out DIR [--force]`: copies `PROJECT_BRIEF.md`,
+  `AGENT_RULES.md`, `ACCEPTANCE_CHECKLIST.md` (no silent overwrite).
+- Templates formalize: fact vs hypothesis, plan before action, scope, acceptance
+  criteria, cost budget, legal/ownership notes, financial-action restrictions.
+- Agent Skill workflow now starts with `project init`; command reference updated.
+- Tests: 47 total.
+
 ## 0.8.5 — 2026-12-18
 
 - Agent financial-action policy specification (`docs/AGENT_FINANCIAL_POLICY.md`)
