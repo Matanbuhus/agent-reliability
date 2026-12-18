@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.8 — 2026-12-18
+
+- New `finance-ledger import-hyperliquid`: read-only import from public Hyperliquid
+  API (`userFills`, `userFunding`, `userNonFundingLedgerUpdates`,
+  `spotClearinghouseState`, `clearinghouseState`, `openOrders`) by public address.
+- Saves `raw.json`, `events.jsonl`, `summary.json`; reconciles ledger estimate
+  with spot USDC; reports fills/funding/builders fees and open positions.
+- Ledger supports `funding` events and includes funding in trading net.
+- Read-only: no private keys, no signing, no trading.
+- Tests: 55 total.
+
 ## 0.8.7 — 2026-12-18
 
 - New `finance-ledger dry-run|summary`: JSON/JSONL events (`deposit`, `trade`

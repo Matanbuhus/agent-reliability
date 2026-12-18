@@ -17,6 +17,28 @@ python -m agent_reliability finance-ledger summary \
 
 `--events`/`--ledger` понимают JSON-массив или JSONL (по строке на событие).
 
+## Импорт Hyperliquid (read-only)
+
+```bash
+python -m agent_reliability finance-ledger import-hyperliquid \
+  --address 0x... --out hyperliquid-0x... \
+  --policy docs/financial_policy.example.json
+```
+
+Скачивает по публичному `https://api.hyperliquid.xyz/info` (`userFills`,
+`userFunding`, `userNonFundingLedgerUpdates`, `spotClearinghouseState`,
+`clearinghouseState`, `openOrders`), не требует ключей и ничего не подписывает.
+Пишет в каталог: `raw.json`, `events.jsonl`, `summary.json`.
+
+События:
+- fill → `trade` (`pnl = closedPnl`, `fee` = fee; `builderFee` сохраняется в
+  событии, но в текущей модели не вычитается — это помечается warning);
+- funding → `funding` (`amount = usdc`, может быть отрицательным);
+- send/deposit → `deposit`.
+
+`reconciliation` сравнивает `wallet_balance_estimate` с spot USDC; допуск 0.01.
+Открытые perps-позиции/ордера и расхождение сверх допуска дают warning.
+
 ## События
 
 ```json
@@ -27,12 +49,13 @@ python -m agent_reliability finance-ledger summary \
 
 - `deposit` увеличивает principal;
 - `trade` даёт `pnl - fee` (реализованный результат);
+- `funding` — funding-платёж (может быть отрицательным);
 - `expense` — расход агента по категории из политики.
 
 ## Расчёт
 
 1. `principal` = сумма deposit (или `capital.initial_capital`, если deposit нет).
-2. `trading_net` = Σ(pnl − fee).
+2. `trading_net` = Σ(pnl − fee) + Σ(funding).
 3. `expenses_paid_from_profit` = min(расходы, max(0, trading_net)).
 4. `expense_payable` = расходы − оплачено из прибыли (требует решения человека).
 5. `net_profit` = trading_net − все расходы агента.

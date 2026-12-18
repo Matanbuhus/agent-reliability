@@ -41,9 +41,12 @@ All commands accept `--root <dir>` where shown; state lives in `<root>/.agent_re
 
 - `finance-ledger dry-run --policy policy.json --events events.jsonl [--out summary.json]`
 - `finance-ledger summary --policy policy.json --ledger ledger.jsonl`
-- Events: `deposit`, `trade` (`pnl`, `fee`), `expense` (`amount`, `category`).
-- Computes principal, trading net, agent expense payable, net profit, reserve,
-  50/50 split; no wallet integration. See `docs/FINANCIAL_LEDGER.md`.
+- Events: `deposit`, `trade` (`pnl`, `fee`), `funding` (`amount`), `expense` (`amount`, `category`).
+- `finance-ledger import-hyperliquid --address 0x... --out DIR --policy policy.json`
+  — read-only public Hyperliquid import (`raw.json`, `events.jsonl`, `summary.json`);
+  no keys, no trading, reconciliation against spot USDC.
+- Computes principal, trading net (incl. funding), agent expense payable, net profit,
+  reserve, 50/50 split; no wallet integration. See `docs/FINANCIAL_LEDGER.md`.
 
 ## Project start
 
