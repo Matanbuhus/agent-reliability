@@ -196,6 +196,17 @@ auto-backs-up existing `.py` files before `edit`/`write` and opens a gate.
 
 All state is plain files in `<root>/.agent_reliability/` (journal, gate, integrity).
 
+## Evidence pack
+
+```bash
+python -m agent_reliability evidence --root <project> --out <dir>
+```
+
+Writes `manifest.json` (git provenance, file hashes, licenses/SBOMs,
+audit/guard/gate status), `README.md`, and `hashes.sha256`. Secret-like files
+are excluded. This is evidence, not a legal title document; see
+`docs/EVIDENCE_PACK.md`.
+
 ## Limits
 
 - `EditGate` compiles Python only; for other file types pass a real `--run` checker.

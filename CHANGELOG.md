@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.3 — 2026-12-18
+
+- New `evidence` CLI command: local evidence pack (`manifest.json`, `README.md`,
+  `hashes.sha256`) with git provenance, per-file SHA-256, license/SBOM
+  detection, audit verify/tail, guard verify/history, gate audit and journal stats.
+- Secret-like paths are excluded from hashing and content; pack verified by
+  tests (no secrets, pack hashes, initialized audit/guard state).
+- Docs: `docs/EVIDENCE_PACK.md`; skill command reference updated.
+- 36 tests.
+
 ## 0.8.2 — 2026-12-17
 
 - Active-window overflow now keeps rules with higher `uses` / more recent `last_used`

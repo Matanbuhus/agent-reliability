@@ -31,6 +31,13 @@ All commands accept `--root <dir>` where shown; state lives in `<root>/.agent_re
 - `audit verify --root .`
 - `audit tail --root . --n 20`
 
+## Evidence pack
+
+- `evidence --root . --out evidence-pack [--no-git]` — manifest with git
+  provenance, file hashes, licenses/SBOMs, audit/guard/gate status plus
+  `README.md` and `hashes.sha256`. Secret-like paths are excluded. Evidence,
+  not a title document.
+
 ## Keys / sealing / profiles
 
 - `keys generate --out path/private.pem --public path/public.pem`
