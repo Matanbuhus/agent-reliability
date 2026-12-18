@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.9 — 2026-12-18
+
+- Policy calibration for real Hyperliquid account: `fees.builder_fee_treatment`
+  (not_deducted_from_spot_usdc / deducted_from_profit / unknown),
+  `distribution` cadence + approval, Hyperliquid allowlist semantics.
+- Ledger now reports builder fee total and can deduct it when policy says
+  `deducted_from_profit`; observed Hyperliquid balance matches without deduction.
+- Calibrated policy/facts saved under `finance/hyperliquid-<address>/`.
+- Tests: 56 total.
+
 ## 0.8.8 — 2026-12-18
 
 - New `finance-ledger import-hyperliquid`: read-only import from public Hyperliquid

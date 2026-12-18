@@ -32,7 +32,8 @@ python -m agent_reliability finance-ledger import-hyperliquid \
 
 События:
 - fill → `trade` (`pnl = closedPnl`, `fee` = fee; `builderFee` сохраняется в
-  событии, но в текущей модели не вычитается — это помечается warning);
+  событии; вычет управляется `fees.builder_fee_treatment`, по умолчанию
+  `unknown` → warning);
 - funding → `funding` (`amount = usdc`, может быть отрицательным);
 - send/deposit → `deposit`.
 

@@ -47,6 +47,18 @@
 контуром, прозрачный учёт. Превышение cap — только по согласованию с человеком
 или из доли агента.
 
+## 3a. Builder fee и распределение
+
+- `fees.builder_fee_treatment`:
+  - `not_deducted_from_spot_usdc` — наблюдаемое поведение Hyperliquid: builderFee
+    есть в fill, но баланс spot USDC сходится без его вычета;
+  - `deducted_from_profit` — вычитать builder fee из торгового результата;
+  - `unknown` — поле не определено (warning).
+- `distribution`: `cadence` (`daily|weekly|monthly|quarterly|manual`) и
+  `approval_required: true` — распределение не автоматическое.
+- Для Hyperliquid `allowlist.contract_addresses` может быть пустым: это
+  нативный L1, а не EVM-контрактный allowlist.
+
 ## 4. Лимиты и разрешения
 
 - лимит на сделку и дневной лимит убытка;

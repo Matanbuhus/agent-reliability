@@ -61,6 +61,20 @@ class FinancialLedgerTests(unittest.TestCase):
         self.assertEqual(summary["net_profit"], -5.0)
         self.assertEqual(summary["wallet_balance_estimate"], 100.0)
 
+    def test_builder_fee_treatment(self):
+        events = [{"type": "deposit", "amount": 100},
+                  {"type": "trade", "pnl": 10, "fee": 1, "builder_fee": 2}]
+        p1 = copy.deepcopy(POLICY)
+        p1["fees"]["builder_fee_treatment"] = "not_deducted_from_spot_usdc"
+        s1 = simulate(p1, events)
+        self.assertEqual(s1["trading_net"], 9.0)
+        self.assertFalse(s1["builder_fee_deducted"])
+        p2 = copy.deepcopy(POLICY)
+        p2["fees"]["builder_fee_treatment"] = "deducted_from_profit"
+        s2 = simulate(p2, events)
+        self.assertEqual(s2["trading_net"], 7.0)
+        self.assertTrue(s2["builder_fee_deducted"])
+
     def test_invalid_events_and_policy(self):
         with self.assertRaises(ValueError):
             validate_event({"type": "withdraw", "amount": 10})

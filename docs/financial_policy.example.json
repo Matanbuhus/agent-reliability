@@ -64,6 +64,13 @@
     "treasury_separate": true,
     "multisig": true
   },
+  "fees": {
+    "builder_fee_treatment": "not_deducted_from_spot_usdc"
+  },
+  "distribution": {
+    "cadence": "monthly",
+    "approval_required": true
+  },
   "audit": {
     "required": true,
     "ledger": "financial_ledger.jsonl",

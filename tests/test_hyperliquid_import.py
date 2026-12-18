@@ -55,8 +55,13 @@ class HyperliquidImportTests(unittest.TestCase):
             self.assertTrue(summary["reconciliation"]["ok"])
             self.assertEqual(summary["reconciliation"]["difference"], 0.0)
             self.assertEqual(summary["hyperliquid"]["fills"], 1)
-            joined = " ".join(summary["warnings"])
-            self.assertIn("builderFee", joined)
+            self.assertEqual(summary["builder_fee_total"], 0.067752)
+            self.assertFalse(summary["builder_fee_deducted"])
+            unknown = dict(POLICY)
+            unknown = json.loads(json.dumps(POLICY))
+            unknown.pop("fees", None)
+            summary2 = import_hyperliquid(ADDR, Path(tmp) / "hl2", unknown, fetcher=lambda a: raw)
+            self.assertIn("builderFee", " ".join(summary2["warnings"]))
 
     def test_bad_fetcher_does_not_modify(self):
         with tempfile.TemporaryDirectory() as tmp:
