@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "partners": {
+    "human": {
+      "legal_owner": true,
+      "tax_responsible": true,
+      "profit_share": 0.5
+    },
+    "agent": {
+      "legal_person": false,
+      "profit_share": 0.5
+    }
+  },
+  "capital": {
+    "principal_protected": true,
+    "currency": "USDT",
+    "initial_capital": 100
+  },
+  "waterfall": {
+    "realized_profit_only": true,
+    "high_water_mark": true,
+    "loss_carryforward": true,
+    "agent_expenses": {
+      "paid_from_profit_first": true,
+      "monthly_cap_usd": 50,
+      "categories": ["llm_api", "data", "cloud", "fees", "security", "rnd"],
+      "principal_advance_requires_human": true
+    },
+    "reserve": {
+      "fraction_of_remaining_profit": 0.2,
+      "min_months_of_operating_cost": 3
+    },
+    "split_after_reserve": {
+      "human": 0.5,
+      "agent": 0.5
+    },
+    "agent_share_withdrawable": false
+  },
+  "limits": {
+    "max_trade_usd": 10,
+    "max_daily_loss_usd": 5,
+    "max_withdrawal_without_approval_usd": 0,
+    "hot_wallet_limit_usd": 50,
+    "leverage_allowed": false
+  },
+  "allowlist": {
+    "venues": [],
+    "tokens": [],
+    "destination_addresses": [],
+    "contract_addresses": []
+  },
+  "approvals": {
+    "withdrawals": "human",
+    "large_trades": "human",
+    "new_strategy": "human",
+    "policy_change": "human",
+    "emergency_stop": "human",
+    "dual_approval_above_usd": 25
+  },
+  "wallet": {
+    "custody": "human",
+    "agent_key_scope": "trade_only",
+    "seed_phrase_in_chat": false,
+    "treasury_separate": true,
+    "multisig": true
+  },
+  "audit": {
+    "required": true,
+    "ledger": "financial_ledger.jsonl",
+    "required_fields": ["timestamp", "event", "asset", "amount", "fee", "category", "counterparty", "approval", "tx_hash"],
+    "reconcile_frequency": "daily",
+    "evidence_dir": "evidence"
+  },
+  "disclosures": {
+    "ai_participation": true,
+    "no_guaranteed_returns": true,
+    "human_legal_entity": true
+  }
+}

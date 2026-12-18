@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.5 — 2026-12-18
+
+- Agent financial-action policy specification (`docs/AGENT_FINANCIAL_POLICY.md`)
+  and example config (`docs/financial_policy.example.json`):
+  - equal 50/50 economic split after agent expenses and reserve;
+  - principal protected, high-water mark / loss carryforward, realized profit only;
+  - human-only withdrawals, allowlists, hot-wallet/treasury separation;
+  - no wallet integration.
+- New `finance-policy check --file policy.json [--strict]` validator: roles,
+  split invariants, limits, approvals, no secret-like fields, allowlist warnings.
+- Tests: 44 total.
+
 ## 0.8.4 — 2026-12-18
 
 - New `journal ready --min-uses N [--cat CATEGORY]`: lists proposed rules with

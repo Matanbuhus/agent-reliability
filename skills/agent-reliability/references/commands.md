@@ -37,6 +37,14 @@ All commands accept `--root <dir>` where shown; state lives in `<root>/.agent_re
   `uses >= min_uses` (or `verified_on_new_task`); read-only, never auto-confirms
   or activates. Human confirmation still uses `journal confirm --confirm`.
 
+## Financial action policy
+
+- `finance-policy check --file policy.json [--strict]` — validate an agent
+  financial-action policy (waterfall, 50/50 split after reserve, principal
+  protected, human-only withdrawals, no secrets). Spec only: no wallet
+  integration. See `docs/AGENT_FINANCIAL_POLICY.md` and
+  `docs/financial_policy.example.json`.
+
 ## Evidence pack
 
 - `evidence --root . --out evidence-pack [--no-git]` — manifest with git
