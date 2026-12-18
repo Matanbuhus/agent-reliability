@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.4 — 2026-12-18
+
+- New `journal ready --min-uses N [--cat CATEGORY]`: lists proposed rules with
+  enough `uses` (or `verified_on_new_task`) for human review; read-only, never
+  confirms/activates automatically.
+- Ready entries include `ready_reasons`; confirmed/rejected/excluded by category.
+- Tests: 40 total (4 ready tests: threshold, human gate, category, verified flag).
+
 ## 0.8.3 — 2026-12-18
 
 - New `evidence` CLI command: local evidence pack (`manifest.json`, `README.md`,

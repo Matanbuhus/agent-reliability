@@ -31,6 +31,12 @@ All commands accept `--root <dir>` where shown; state lives in `<root>/.agent_re
 - `audit verify --root .`
 - `audit tail --root . --n 20`
 
+## Readiness
+
+- `journal ready --root . --min-uses 2 [--cat code]` — proposed candidates with
+  `uses >= min_uses` (or `verified_on_new_task`); read-only, never auto-confirms
+  or activates. Human confirmation still uses `journal confirm --confirm`.
+
 ## Evidence pack
 
 - `evidence --root . --out evidence-pack [--no-git]` — manifest with git
